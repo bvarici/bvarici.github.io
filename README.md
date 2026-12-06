@@ -1,4 +1,15 @@
 # al-folio
+
+## Asset organization for this website
+
+- `assets/posters/`: conference and workshop posters.
+- `assets/slides/`: presentation slide decks.
+- `assets/thumbnails/`: publication preview images and their source artwork. Distinct thumbnail variants are retained.
+- `assets/pdf/`: CV, research statement, papers, tutorials, and teaching documents (syllabi are in `assets/pdf/teaching/`).
+- `assets/img/`: profile photos and project figures, with project figures grouped under `assets/img/projects/`.
+
+In `_bibliography/papers.bib`, use filenames for local `poster`, `slides`, and `preview` fields; the bibliography layout adds the corresponding folder. Full external URLs also work. Store each asset once and reuse its path wherever it is needed. The image build processes both `assets/img/` and `assets/thumbnails/` for responsive previews.
+
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
 [maintainers]: https://img.shields.io/badge/maintainers-4-success.svg 'Number of maintainers'
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
@@ -531,8 +542,8 @@ There are several custom bibtex keywords that you can use to affect how the entr
 - `supp`: Adds a "Supp" button to a specified file (if a full link is not specified, the file will be assumed to be placed in the /assets/pdf/ directory)
 - `blog`: Adds a "Blog" button redirecting to the specified link
 - `code`: Adds a "Code" button redirecting to the specified link
-- `poster`: Adds a "Poster" button redirecting to a specified file (if a full link is not specified, the file will be assumed to be placed in the /assets/pdf/ directory)
-- `slides`: Adds a "Slides" button redirecting to a specified file (if a full link is not specified, the file will be assumed to be placed in the /assets/pdf/ directory)
+- `poster`: Adds a "Poster" button redirecting to a specified file (if a full link is not specified, the file will be assumed to be placed in the /assets/posters/ directory)
+- `slides`: Adds a "Slides" button redirecting to a specified file (if a full link is not specified, the file will be assumed to be placed in the /assets/slides/ directory)
 - `website`: Adds a "Website" button redirecting to the specified link
 - `altmetric`: Adds an [Altmetric](https://www.altmetric.com/) badge (Note: if DOI is provided just use `true`, otherwise only add the altmetric identifier here - the link is generated automatically)
 - `dimensions`: Adds a [Dimensions](https://www.dimensions.ai/) badge (Note: if DOI or PMID is provided just use `true`, otherwise only add the Dimensions' identifier here - the link is generated automatically)
