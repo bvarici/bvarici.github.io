@@ -2,10 +2,10 @@
 layout: page
 title: Causal Representation Learning
 #description: a project with a background image
-img: assets/img/crl_figures/ropes3.jpg
+img: assets/img/projects/crl_figures/ropes3.jpg
 importance: 1
 category: work
-related_publications: varici2025score,kulkarni2025ropes,varici2023score, varici2024general, varici2024score, varici2024linear, acarturk2024sample
+related_publications: acarturk2026block,varici2025score,kulkarni2025ropes,varici2023score, varici2024general, varici2024score, varici2024linear, acarturk2024sample
 ---
 <style>
   .button-link {
@@ -36,9 +36,9 @@ related_publications: varici2025score,kulkarni2025ropes,varici2023score, varici2
 </style>
 
 **List of publications**
-- **Tutorials**: At AAAI 2025 [slides](https://www.isg-rpi.com/_files/ugd/601e73_ccf7870865a74aa0b7f4fdc6660a168e.pdf) and NASIT 2025 [slides](https://drive.google.com/file/d/1ew-BWBPFBziI_Au52i1MtRSlrFKnSFdZ/view) [video-part1](https://mediaspace.umn.edu/media/1_thnye7es) [video-part2](https://mediaspace.umn.edu/media/1_468pa4d9)
-- [Score-based Causal Representation Learning: Linear and General Transformations (JMLR)]([aa](https://www.jmlr.org/papers/volume26/24-0194/24-0194.pdf)): considers single-node interventions for linear and general transformations
-- [ROPES: Robotic Pose Estimation via Score-based Causal Representation Learning (NeurIPS'25 Workshop)](https://arxiv.org/abs/2510.20884): an application on robotic pose estimation
+- **Tutorials**: At [ICASSP2026]({{ '/assets/pdf/CRL_ICASSP2026.pdf' | relative_url }}), [AAAI2025]({{ '/assets/pdf/CRL_AAAI2025.pdf' | relative_url }}), and NASIT 2025 [slides](https://drive.google.com/file/d/1ew-BWBPFBziI_Au52i1MtRSlrFKnSFdZ/view) [video-part1](https://mediaspace.umn.edu/media/1_thnye7es) [video-part2](https://mediaspace.umn.edu/media/1_468pa4d9)
+- [Score-based Causal Representation Learning: Linear and General Transformations (JMLR)](https://www.jmlr.org/papers/volume26/24-0194/24-0194.pdf): considers single-node interventions for linear and general transformations
+- [Block Disentanglement in CRL: Bridging Identifiability and Visual State Estimation](https://arxiv.org/abs/2610.06809): block identifiability results and application on robot pose estimation from unsupervised videos
 - [General Identifiability and Achievability for Causal Representation Learning (AISTATS'24)](https://proceedings.mlr.press/v238/varici24a.html): considers general transformations with single-node interventions (JMLR paper significantly extends this preliminary version)
 - [Linear Causal Representation Learning from Unknown Multi-node Interventions (NeurIPS'24)](https://openreview.net/forum?id=weemASPtzg): multi-node interventions on Linear CRL
 - [Sample Complexity of Interventional Causal Representation Learning (NeurIPS'24)](https://openreview.net/forum?id=XL9aaXl0u6&noteId=0uxPDmh1nn): sample-complexity analysis of linear CRL
@@ -49,7 +49,7 @@ See below for a conceptual summary of this line of work, settings and key result
 
 ### Project summary:
 
-{% include figure.html path="assets/img/crl_figures/CRL_problem.jpg" title="" class="img-fluid rounded z-depth-1 mx-auto d-block" %}
+{% include figure.html path="assets/img/projects/crl_figures/CRL_problem.jpg" title="" class="img-fluid rounded z-depth-1 mx-auto d-block" %}
 
 
 In causal representation learning (CRL), we consider a data-generating process in which the high-dimensional observations $$X$$ are generated from low-dimensional, causally-related variables $$Z$$ through an unknown transformation $$g$$ as $$X=g(Z)$$. The causal relationships among the latent variables are captured by a directed acyclic graph (DAG) $${\cal{G}}_{Z}$$ over $$Z$$.
@@ -82,7 +82,7 @@ By linking score functions of observed data (which can be efficiently estimated 
 The theoretical foundations of CRL have two main axes: (i) model complexity, i.e., how expressive the true causal mechanisms and the mapping from latent to observed data are; and (ii) data richness, i.e., what diversity of environments and interventions is necessary and sufficient for identifiability. This perspective clarifies which structural assumptions and data resources are needed in different regimes.
 
 
-{% include figure.html path="assets/img/crl_figures/interventional_environments.jpg" title="" class="img-fluid rounded z-depth-1 mx-auto d-block" %}
+{% include figure.html path="assets/img/projects/crl_figures/interventional_environments.jpg" title="" class="img-fluid rounded z-depth-1 mx-auto d-block" %}
 
 Ideally, one would prefer no restriction on intervention size, type, or knowledge. In our work, we consider a spectrum of settings to lay out the identifiability landscape and accompanying algorithms, e.g., linear vs. general transformations, single-node vs. multi-node interventions, soft vs. hard interventions. Before 
 
@@ -92,11 +92,11 @@ In our papers, we establish the connections between **score functions** (gradien
 
 **Score differences are sparse**: Consider a single-node intervention, e.g., node $i$ is intervened in $${\cal E}^m$$. Then, the score difference function $$s(z) - s^m(z)$$ will be sparse, with indices of non-zero entries exactly correspond to the parents of the intervened node. This implies that given access to all single-node interventions, changes in the score functions exactly give DAG structure!
 
-{% include figure.html path="assets/img/crl_figures/intervention_score_connection.jpg" title="" class="img-fluid rounded z-depth-1 mx-auto d-block" width="70%" %}
+{% include figure.html path="assets/img/projects/crl_figures/intervention_score_connection.jpg" title="" class="img-fluid rounded z-depth-1 mx-auto d-block" width="70%" %}
 
 How can we use this property to guide our learning of an inverse transform? Consider a candidate encoder $h$, and \let $\hat{Z} = h(X)$. Intuitively, we can use the sparsity of the *true latent score differences* to find the true encoder $$g^{-1}$$, i.e., the estimated latent score differences cannot be sparser than the true score differences.
 
-{% include figure.html path="assets/img/crl_figures/intuition.jpg" title="" class="img-fluid rounded z-depth-1 mx-auto d-block" width="70%" %}
+{% include figure.html path="assets/img/projects/crl_figures/intuition.jpg" title="" class="img-fluid rounded z-depth-1 mx-auto d-block" width="70%" %}
 
 
 **Latent score differences can be computed from observed score differences**: So far, the nice sparsity properties of score functions above are for latent variables, since these properties stem from the causal relationships and interventions on the latents. However, we have only access to observed $$X$$ variables. In terms of pure identifiability objective, one can suggest computing the score functions of $\hat{Z}$ for every possible encoder $$h$$, which is infeasible. Instead, we take a constructive approach and show that latent score differences can be computed from observed score differences using the Jacobian of $$h^{-1}$$. Specifically, $$s_{\hat{Z}} ({\hat{z}}) - s_{\hat{Z}}^{m}({\hat{z}}) = J_{h^{-1}}({\hat{z}})^{\top} (s_{X} (x) - s_{X}^{m}(x)) $$.
@@ -122,7 +122,7 @@ $$\mathcal{L}(h, f) =
 <!-- #### AAAI 2025 Tutorial on Causal Representation Learning
 
 <div class="button-container">
-  <a href="https://www.isg-rpi.com/_files/ugd/601e73_ccf7870865a74aa0b7f4fdc6660a168e.pdf" class="button-link">Slides</a>
+  <a href="{{ '/assets/pdf/CRL_AAAI2025.pdf' | relative_url }}" class="button-link">Slides</a>
 </div> -->
 
 #### Score-based Causal Representation Learning: Linear and General Transformations (JMLR'25)
@@ -141,32 +141,32 @@ TLDR:
 - **Soft** interventions: identifiability up to parents. If the causal model is sufficiently nonlinear, then latent DAG is fully identified and latent variables are identified up to surrounding variables (shown to be a tight result)
 - General transform: reorganization of the AISTATS paper, with additional experiments.
 
-### ROPES: Robotic Pose Estimation via Score-based Causal Representation Learning (NeurIPS'25 EMW Workshop)
 
+### Block Disentanglement in CRL: Bridging Identifiability and Visual State Estimation
 <div class="button-container">
-  <a href="https://arxiv.org/abs/2510.20884" class="button-link">Paper</a>
+  <a href="https://arxiv.org/abs/2610.06809" class="button-link">Paper</a>
+  <a href="{{'/assets/posters/CRL_pose_DSI2026_Symposium.pdf' | relative_url }}" class="button-link">Poster</a>
 </div>
 
-{% include figure.html path="assets/img/crl_figures/ropes3.jpg" title="" class="img-fluid rounded z-depth-1 mx-auto d-block" width="70%" %}
+{% include figure.html path="assets/img/projects/crl_figures/ropes3.jpg" title="" class="img-fluid rounded z-depth-1 mx-auto d-block" width="70%" %}
 
 
-TLDR: Taking a step towards bridging the theory-practice gap in interventional CRL by applying it to robot pose estimation problem.
+TLDR: Taking a step towards bridging the theory-practice gap in interventional CRL, proving block identifiability results and applying it to robot pose estimation problem.
 
 - Formalization: Pose estimation as a CRL problem in which robot joint angles are treated as controllable latent causal variables embedded in a larger generative mapping
-- Methodology: ROPES, an autoencoder-based architecture augmented with interventional regularizers that rely on score variations upon interventions. This relies on score-based CRL algorithms. 
-- Empirical validation: Use common simulators with multi-joint robot and collect visual data. Showing a strong correlation between the angles recovered by ROPES and the ground truth values, verifying successful disentanglement
+- Methodology: An autoencoder-based architecture augmented with interventional regularizers that rely on score variations upon interventions. This relies on score-based CRL algorithms.
+- Empirical validation: Use common simulators with multi-joint robot and collect visual data. Showing a strong correlation between the recovered angles and the ground truth values, verifying successful disentanglement
 - No reliance on pose labels: Showing disentanglement by exploiting distributional changes and therefore requires no conventional supervision from pose labels. 
-- Comparison with state-of-the-art: ROPES, without using labels except a final calibration step, achieves comparable performance to state-of-the-art RoboPEPP, which uses a JEPA-based self-supervised backbone followed by supervised training to predict joint angles. Specifically, our ablation study shows that RoboPEPP requires a substantial amount of labeled data to outperform our pose-label-free CRL-based method.
+- Comparison with state-of-the-art: CRL algorithm, without using labels except a final calibration step, achieves comparable performance to state-of-the-art RoboPEPP, which uses a JEPA-based self-supervised backbone followed by supervised training to predict joint angles. Specifically, our ablation study shows that RoboPEPP requires a substantial amount of labeled data to outperform our pose-label-free CRL-based method.
 
 
 #### Linear Causal Representation Learning from Unknown Multi-node Interventions (NeurIPS'24)
 
-<!--[[Paper]](https://openreview.net/forum?id=weemASPtzg)  [[Code]](https://github.com/acarturk-e/score-based-crl) [[Poster]](https://github.com/bvarici/bvarici.github.io/blob/master/assets/pdf/UMN_CRL_poster_final.pdf)-->
 
 <div class="button-container">
   <a href="https://openreview.net/forum?id=weemASPtzg" class="button-link">Paper</a>
   <a href="https://github.com/acarturk-e/score-based-crl" class="button-link">Code</a>
-  <a href="https://github.com/bvarici/bvarici.github.io/blob/master/assets/pdf/UMN_CRL_poster_final.pdf" class="button-link">Poster</a>
+  <a href="{{ '/assets/posters/UMN_CRL_poster_final.pdf' | relative_url }}" class="button-link">Poster</a>
 </div>
 
 TLDR: 
@@ -176,11 +176,10 @@ TLDR:
 - Requirement: multi-node interventions are diverse enough, specified as having a full-rank intervention signature matrix.
 
 #### Sample Complexity of Interventional Causal Representation Learning (NeurIPS'24)
-<!--[[Paper]](https://openreview.net/forum?id=XL9aaXl0u6&noteId=0uxPDmh1nn) [[Poster]](https://github.com/bvarici/bvarici.github.io/blob/master/assets/pdf/Finite_sample_CRL_poster.pdf)-->
 
 <div class="button-container">
   <a href="https://openreview.net/forum?id=XL9aaXl0u6&noteId=0uxPDmh1nn" class="button-link">Paper</a>
-  <a href="https://github.com/bvarici/bvarici.github.io/blob/master/assets/pdf/Finite_sample_CRL_poster.pdf" class="button-link">Poster</a>
+  <a href="{{ '/assets/posters/Finite_sample_CRL_poster.pdf' | relative_url }}" class="button-link">Poster</a>
 </div>
 
 TLDR: 
@@ -191,13 +190,11 @@ TLDR:
 
 #### General Identifiability and Achievability for Causal Representation Learning (AISTATS'24 oral)
 
-<!--[Paper](https://proceedings.mlr.press/v238/varici24a.html)   [[Code]](https://github.com/acarturk-e/score-based-CRL) [[Talk]](https://neurips.cc/virtual/2023/74252) [[Poster]](https://github.com/bvarici/bvarici.github.io/blob/master/assets/pdf/AISTATS_CRL_poster.pdf)-->
-
 <div class="button-container">
   <a href="https://proceedings.mlr.press/v238/varici24a.html" class="button-link">Paper</a>
   <a href="https://github.com/acarturk-e/score-based-crl" class="button-link">Code</a>
   <a href="https://neurips.cc/virtual/2023/74252" class="button-link">Talk</a>
-  <a href="https://github.com/bvarici/bvarici.github.io/blob/master/assets/pdf/AISTATS_CRL_poster.pdf" class="button-link">Poster</a>
+  <a href="{{ '/assets/posters/AISTATS_CRL_poster.pdf' | relative_url }}" class="button-link">Poster</a>
 </div>
 
 

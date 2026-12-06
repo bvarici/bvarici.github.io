@@ -1,11 +1,12 @@
 ---
 layout: page
 title: Mixture Causal Discovery
-img: assets/img/mixture_DAG.jpeg
+img: assets/img/projects/mixture-causal-discovery/mixture_DAG.jpeg
 importance: 1
 category: work
 permalink: /projects/mixture_causal_discovery/
 description: Learning causal structure when the data comes from more than one underlying system.
+related_publications: varici2024separability,varici2024interventional
 ---
 
 <style>
@@ -103,7 +104,7 @@ The challenge is that we may not know which model generated each observation. Ou
     </div>
   </div>
   <div class="mixture-legend"><span><i class="mixture-edge-key"></i> True adjacency</span><span><i class="mixture-edge-key emergent"></i> Emergent edge</span><span><i class="mixture-node-key"></i> Changing mechanism</span></div>
-  <figcaption id="mixture-visual-caption"><strong>Redrawn from Figure 1 of our <a href="https://openreview.net/forum?id=ALRWXT1RLZ">TMLR 2024 paper</a></strong> (panels a, b, c, and f). The mechanisms of X₂ and X₃ differ between components; those of X₁ and X₄ stay fixed. Under the paper's mixture-faithfulness assumption, no conditioning set separates X₁ from X₃ or X₂ from X₄ in the mixture, although both pairs are nonadjacent in every component. The middle panel shows true adjacencies without directions.</figcaption>
+  <figcaption id="mixture-visual-caption"> The mechanisms of X₂ and X₃ differ between components; those of X₁ and X₄ stay fixed. Under the paper's mixture-faithfulness assumption, no conditioning set separates X₁ from X₃ or X₂ from X₄ in the mixture, although both pairs are nonadjacent in every component. The middle panel shows true adjacencies without directions.</figcaption>
 </figure>
 
 **Intuition: Look at X₁ and X₃.** In DAG A, conditioning on X₂ blocks the chain X₁ → X₂ → X₃. In DAG B, that same conditioning opens the collider X₁ → X₂ ← X₃. Under the paper's assumptions, no conditioning set separates this pair in the mixture. Yet there is no direct X₁–X₃ edge in either system.
@@ -118,8 +119,6 @@ Therefore, even before trying to orient the *skeleton*, we must distinguish dire
 **Two complementary questions:** What can observational data tell us about a mixture, and which interventions let us recover its true directed edges?
 </div>
 
-## The research
-
 <section class="mixture-paper" markdown="1">
 <span class="mixture-eyebrow">01 / OBSERVATIONAL LIMITS · TMLR 2024</span>
 ### Separability Analysis for Causal Discovery in Mixture of DAGs
@@ -132,7 +131,7 @@ We establish a framework for interpreting the conditional independencies of a mi
 triples and show that v-structures upon nodes with varying causal mechanisms can be recovered. Finally, we devise an algorithm built on our theoretical results to recover the learnable causal relationships.
 <div class="mixture-links">
 <a href="https://openreview.net/forum?id=ALRWXT1RLZ">Read the paper ↗</a>
-<a href="https://github.com/bvarici/iTMLR-mixture-DAG">Code ↗</a>
+<a href="https://github.com/bvarici/TMLR-mixture-DAG">Code ↗</a>
 </div>
 </section>
 
@@ -170,7 +169,7 @@ ancestors of a node (i.e., the union of its ancestors across all DAGs) do not fo
 <div class="mixture-links">
 <a href="https://arxiv.org/abs/2406.08666">Read the paper ↗</a>
 <a href="https://github.com/bvarici/intervention-mixture-DAG">Code ↗</a>
-<a href="{{ '/assets/pdf/Int_Mixture_DAG_poster_final.pdf' | relative_url }}">Poster ↗</a>
+<a href="{{ '/assets/posters/Int_Mixture_DAG_poster_final.pdf' | relative_url }}">Poster ↗</a>
 </div>
 </section>
 

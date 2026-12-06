@@ -5,7 +5,7 @@
 title: blank # use the name fields and al-folio's bold first-name formatting
 first_name: Burak
 last_name: Varıcı
-email: bvarici@andrew.cmu.edu
+email: bvarici@udel.edu
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
 footer_text: >
@@ -155,9 +155,7 @@ disqus_shortname: al-folio # put your disqus shortname
 # External sources.
 # If you have blog posts published on medium.com or other external sources,
 # you can display them in your blog by adding a link to the RSS feed.
-external_sources:
-  - name: medium.com
-    rss_url: https://medium.com/@al-folio/feed
+external_sources: []
 
 # -----------------------------------------------------------------------------
 # Collections
@@ -203,6 +201,8 @@ kramdown:
 # Includes & excludes
 include: ['_pages']
 exclude:
+  - AGENTS.md
+  - output
   - bin
   - Gemfile
   - Gemfile.lock
@@ -343,6 +343,7 @@ imagemagick:
     - 1400
   input_directories:
     - assets/img/
+    - assets/thumbnails/
   input_formats:
     - ".jpg"
     - ".jpeg"

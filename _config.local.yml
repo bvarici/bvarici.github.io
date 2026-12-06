@@ -5,3 +5,4 @@ baseurl: ""
 enable_google_analytics: false
 enable_cronitor_analytics: false
 external_sources: []
+unpublished: true # unfinished pages are available only in local previews
