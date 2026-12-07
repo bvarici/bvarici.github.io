@@ -1,0 +1,38 @@
+{% assign bandit_x2_color = '#64748b' %}
+{% assign bandit_x2_fill = '#f4f6f9' %}
+{% assign bandit_x2_width = '2.5' %}
+{% assign bandit_x3_color = '#64748b' %}
+{% assign bandit_x3_fill = '#f4f6f9' %}
+{% assign bandit_x3_width = '2.5' %}
+{% unless include.action == 'observe' %}
+  {% assign bandit_x2_color = '#087e80' %}
+  {% assign bandit_x2_fill = '#dff5ef' %}
+  {% assign bandit_x2_width = '4' %}
+{% endunless %}
+{% if include.action == 'joint' %}
+  {% assign bandit_x3_color = '#087e80' %}
+  {% assign bandit_x3_fill = '#dff5ef' %}
+  {% assign bandit_x3_width = '4' %}
+{% endif %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 285" role="img" aria-labelledby="bandit-title-{{ include.action }}">
+  <title id="bandit-title-{{ include.action }}">X1 causes X2 and X3, which both cause the reward X4.{% if include.action == 'single' %} Soft intervention on X2.{% elsif include.action == 'joint' %} Soft interventions on X2 and X3.{% else %} No intervention.{% endif %}</title>
+  <defs>
+    <marker id="bandit-arrow-{{ include.action }}" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11 Z" fill="#64748b"/></marker>
+    <marker id="bandit-active-{{ include.action }}" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12 Z" fill="#087e80"/></marker>
+  </defs>
+  <path d="M122 64 L79 116" fill="none" stroke="{{ bandit_x2_color }}" stroke-width="{{ bandit_x2_width }}" marker-end="url(#bandit-{% if include.action == 'observe' %}arrow{% else %}active{% endif %}-{{ include.action }})"/>
+  <path d="M158 64 L201 116" fill="none" stroke="{{ bandit_x3_color }}" stroke-width="{{ bandit_x3_width }}" marker-end="url(#bandit-{% if include.action == 'joint' %}active{% else %}arrow{% endif %}-{{ include.action }})"/>
+  <path d="M79 158 L121 208" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#bandit-arrow-{{ include.action }})"/>
+  <path d="M201 158 L159 208" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#bandit-arrow-{{ include.action }})"/>
+  <circle cx="140" cy="43" r="27" fill="#f4f6f9" stroke="#64748b" stroke-width="2"/>
+  <circle cx="61" cy="137" r="27" fill="{{ bandit_x2_fill }}" stroke="{{ bandit_x2_color }}" stroke-width="{{ bandit_x2_width }}"/>
+  <circle cx="219" cy="137" r="27" fill="{{ bandit_x3_fill }}" stroke="{{ bandit_x3_color }}" stroke-width="{{ bandit_x3_width }}"/>
+  <circle cx="140" cy="231" r="27" fill="#fff2d6" stroke="#a97b20" stroke-width="2"/>
+  <g fill="#263343" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="24">
+    <text x="140" y="50">X<tspan baseline-shift="sub" font-size="15">1</tspan></text>
+    <text x="61" y="144">X<tspan baseline-shift="sub" font-size="15">2</tspan></text>
+    <text x="219" y="144">X<tspan baseline-shift="sub" font-size="15">3</tspan></text>
+    <text x="140" y="238">X<tspan baseline-shift="sub" font-size="15">4</tspan></text>
+  </g>
+  <text x="140" y="279" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#795816">reward</text>
+</svg>
